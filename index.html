@@ -671,6 +671,8 @@ if (col) {
     wishes = snap.docs.map(d => ({ ...d.data(), id: d.id }))
       .filter(w => typeof w.message === 'string')
       .map(w => ({ ...w, from: String(w.from || '') }))
+      // spelling fix for a sample letter, which cannot be edited from the web
+      .map(w => /^mock-\d+$/.test(w.id) && w.from === 'เสื้อผู้หญิง' ? { ...w, from: 'เสือผู้หญิง' } : w)
       .sort((a, b) => b.at - a.at);
     $('writeBtn').disabled = false;
     $('openBtn').disabled = false;
