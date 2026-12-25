@@ -93,6 +93,8 @@ header{padding-top:40px}
 .x:hover{background:#fdecef;color:#a3203a}
 dialog h2{padding-inline:30px}
 .letter .deco{display:block;font-size:1.2rem;margin:2px 0 0}
+/* quick double taps (on + and −, say) must not zoom the page; pinching still does */
+*{touch-action:manipulation}
 @media (max-width:560px){.letter{font-size:.8rem}.letter .deco{font-size:.9rem}}
 .xcard{position:relative;container-type:inline-size;aspect-ratio:4/5;width:100%;max-width:360px;margin:0 auto;background:#fff7ea;border:2px solid #efdcb8;border-radius:22px;overflow:hidden}
 .xcard:focus-within{border-color:var(--berry)}
@@ -120,6 +122,8 @@ dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:1
 .fly{position:fixed;left:50%;top:0;font-size:3rem;pointer-events:none;animation:drop 1s ease-in forwards;z-index:5}
 @keyframes drop{to{transform:translate(-50%,230px) scale(.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.lid,button.btn{transition:none}.lights i,.gift{animation:none}dialog[open]{animation:none}.fly{display:none}}
+/* iPhone zooms into any field with text under 16px when it is focused */
+@media (pointer:coarse){input,textarea,select{font-size:max(16px,1em)}.xcard textarea,.xcard textarea:focus,#readMsg{font-size:max(16px,4.8cqw)}}
 </style>
 </head>
 <body>
