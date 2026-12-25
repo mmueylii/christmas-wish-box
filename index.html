@@ -57,12 +57,12 @@ button.btn:disabled{opacity:.5;cursor:default}
 input,textarea,select{width:100%;font:1rem var(--body);color:var(--ink);background:#f1f4f5;border:1.5px solid transparent;border-radius:14px;padding:13px 16px;transition:border-color .15s,box-shadow .15s,background .15s}
 input:focus,textarea:focus{outline:0;background:#fff;border-color:var(--berry);box-shadow:0 0 0 4px #c8324a26}
 textarea{resize:vertical;min-height:130px}
-.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 14px;margin-top:16px}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 14px;margin-top:16px;align-items:start}
 .letters p{grid-column:1/-1;text-align:center}
 #boxDlg{width:min(1100px,calc(100vw - 24px));max-height:92vh}
 @media (max-width:560px){
   #boxDlg{padding:18px}
-  .letters{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+  .letters{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
 }
 .letter{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:center;line-height:1.4;overflow-wrap:anywhere}
 .letter svg{display:block;width:100%;height:auto;margin-bottom:6px;transition:transform .2s;filter:drop-shadow(0 3px 4px #0003)}
@@ -86,16 +86,32 @@ dialog button.btn{flex:1}
 dialog button.btn.primary{flex:2}
 dialog button.btn:not(.primary){color:var(--ink);background:#f1f4f5;border-color:transparent}
 dialog button.btn:not(.primary):hover{background:#e5eaec}
+.lang{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 62px);right:12px;min-width:44px;height:32px;padding:0 10px;border:1px solid #ffffff80;border-radius:999px;background:#ffffff1f;color:#fff;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+header{padding-top:40px}
+.x-row{position:sticky;top:0;z-index:5;height:0;text-align:right}
+.x{width:40px;height:40px;padding:0;transform:translate(14px,-14px);border:0;border-radius:50%;background:#f1f4f5;color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0002}
+.x:hover{background:#fdecef;color:#a3203a}
+dialog h2{padding-inline:30px}
 .letter .deco{display:block;font-size:1.2rem;margin:2px 0 0}
+@media (max-width:560px){.letter{font-size:.8rem}.letter .deco{font-size:.9rem}}
 .xcard{position:relative;container-type:inline-size;aspect-ratio:4/5;width:100%;max-width:360px;margin:0 auto;background:#fff7ea;border:2px solid #efdcb8;border-radius:22px;overflow:hidden}
 .xcard:focus-within{border-color:var(--berry)}
 .xcard textarea,.xcard textarea:focus,#readMsg{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:9cqw;font-family:var(--hand);font-size:4.8cqw;line-height:1.7;color:var(--ink);background:transparent;border:0;border-radius:0;box-shadow:none;resize:none;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
-.sticker{position:absolute;z-index:1;transform:translate(-50%,-50%);font-size:11cqw;line-height:1;background:none;border:0;padding:0;user-select:none;-webkit-user-select:none}
+.sticker{position:absolute;z-index:1;transform:translate(-50%,-50%);font-size:calc(11cqw * var(--s,1));line-height:1;background:none;border:0;padding:0;user-select:none;-webkit-user-select:none}
 button.sticker{cursor:grab;touch-action:none}
+button.sticker.on{z-index:2;outline:2px dashed #c8324a;outline-offset:3px;border-radius:10px}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:12px auto 0;max-width:360px}
+.tools[hidden]{display:none}
+.tools input[type=range]{order:-1;flex:1 0 100%;min-width:0;width:auto;margin:0;padding:0;accent-color:#c8324a}
+.tools button{border:0;border-radius:999px;background:#f1f4f5;color:var(--ink);font:inherit;font-size:1.1rem;min-width:40px;min-height:40px;padding:6px 12px;cursor:pointer}
+.tools .del{white-space:nowrap;background:#fdecef;color:#a3203a;font-size:.95rem}
 .palette{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
 .palette button{font-size:1.5rem;line-height:1.2;padding:7px 9px;border:0;border-radius:14px;background:#f1f4f5;cursor:pointer}
 .palette button:hover{background:#fdecef}
-.sticker img{display:block;width:38cqw;height:38cqw;object-fit:contain;pointer-events:none}
+.sticker img{display:block;width:calc(38cqw * var(--s,1));height:calc(38cqw * var(--s,1));max-width:none;object-fit:contain;pointer-events:none}
+.colors{display:flex;justify-content:center;gap:12px;margin:0 0 10px}
+.colors button{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid #d9c7a3;cursor:pointer}
+.colors button[aria-pressed=true]{outline:3px solid #c8324a;outline-offset:2px}
 .sr{position:absolute;opacity:0;width:1px;height:1px}
 dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:10px 18px;border-radius:999px;background:#f1f4f5;color:var(--ink);cursor:pointer}
 .upload:has(+ .sr:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
@@ -112,6 +128,7 @@ dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:1
   <div class="lights"><svg viewBox="0 0 100 56" preserveAspectRatio="none"><path d="M0 4 Q12.5 56 25 4 Q37.5 56 50 4 Q62.5 56 75 4 Q87.5 56 100 4" fill="none" stroke="#ffffff40" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><i style="left:3.57%;top:15.7px"></i><i style="left:7.14%;top:24.2px"></i><i style="left:10.71%;top:28.5px"></i><i style="left:14.29%;top:28.5px"></i><i style="left:17.86%;top:24.2px"></i><i style="left:21.43%;top:15.7px"></i><i style="left:28.57%;top:15.7px"></i><i style="left:32.14%;top:24.2px"></i><i style="left:35.71%;top:28.5px"></i><i style="left:39.29%;top:28.5px"></i><i style="left:42.86%;top:24.2px"></i><i style="left:46.43%;top:15.7px"></i><i style="left:53.57%;top:15.7px"></i><i style="left:57.14%;top:24.2px"></i><i style="left:60.71%;top:28.5px"></i><i style="left:64.29%;top:28.5px"></i><i style="left:67.86%;top:24.2px"></i><i style="left:71.43%;top:15.7px"></i><i style="left:78.57%;top:15.7px"></i><i style="left:82.14%;top:24.2px"></i><i style="left:85.71%;top:28.5px"></i><i style="left:89.29%;top:28.5px"></i><i style="left:92.86%;top:24.2px"></i><i style="left:96.43%;top:15.7px"></i></div>
   <svg class="land" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice"><g transform="translate(80 200) scale(1.3)"><path d="M0-130 34-78H18L46-36H28L56 0H-56L-28-36H-46L-18-78H-34Z" fill="#14503f"/><circle cx="-10" cy="-80" r="5" fill="#ff5d6c"/><circle cx="14" cy="-52" r="5" fill="#ffd45e"/><circle cx="-22" cy="-22" r="5" fill="#6fc3ff"/><circle cx="24" cy="-18" r="5" fill="#ff5d6c"/><circle cx="0" cy="-132" r="7" fill="#ffd45e"/></g><g transform="translate(175 200) scale(0.8)"><path d="M0-130 34-78H18L46-36H28L56 0H-56L-28-36H-46L-18-78H-34Z" fill="#14503f"/><circle cx="-10" cy="-80" r="5" fill="#ff5d6c"/><circle cx="14" cy="-52" r="5" fill="#ffd45e"/><circle cx="-22" cy="-22" r="5" fill="#6fc3ff"/><circle cx="24" cy="-18" r="5" fill="#ff5d6c"/><circle cx="0" cy="-132" r="7" fill="#ffd45e"/></g><g transform="translate(625 200) scale(0.85)"><path d="M0-130 34-78H18L46-36H28L56 0H-56L-28-36H-46L-18-78H-34Z" fill="#14503f"/><circle cx="-10" cy="-80" r="5" fill="#ff5d6c"/><circle cx="14" cy="-52" r="5" fill="#ffd45e"/><circle cx="-22" cy="-22" r="5" fill="#6fc3ff"/><circle cx="24" cy="-18" r="5" fill="#ff5d6c"/><circle cx="0" cy="-132" r="7" fill="#ffd45e"/></g><g transform="translate(720 200) scale(1.35)"><path d="M0-130 34-78H18L46-36H28L56 0H-56L-28-36H-46L-18-78H-34Z" fill="#14503f"/><circle cx="-10" cy="-80" r="5" fill="#ff5d6c"/><circle cx="14" cy="-52" r="5" fill="#ffd45e"/><circle cx="-22" cy="-22" r="5" fill="#6fc3ff"/><circle cx="24" cy="-18" r="5" fill="#ff5d6c"/><circle cx="0" cy="-132" r="7" fill="#ffd45e"/></g><g transform="translate(240 204) scale(0.75)"><path d="M0-130 34-78H18L46-36H28L56 0H-56L-28-36H-46L-18-78H-34Z" fill="#14503f"/><circle cx="-10" cy="-80" r="5" fill="#ff5d6c"/><circle cx="14" cy="-52" r="5" fill="#ffd45e"/><circle cx="-22" cy="-22" r="5" fill="#6fc3ff"/><circle cx="24" cy="-18" r="5" fill="#ff5d6c"/><circle cx="0" cy="-132" r="7" fill="#ffd45e"/></g><g transform="translate(560 204) scale(0.65)"><path d="M0-130 34-78H18L46-36H28L56 0H-56L-28-36H-46L-18-78H-34Z" fill="#14503f"/><circle cx="-10" cy="-80" r="5" fill="#ff5d6c"/><circle cx="14" cy="-52" r="5" fill="#ffd45e"/><circle cx="-22" cy="-22" r="5" fill="#6fc3ff"/><circle cx="24" cy="-18" r="5" fill="#ff5d6c"/><circle cx="0" cy="-132" r="7" fill="#ffd45e"/></g><path d="M0 190C120 150 260 215 400 195S660 160 800 190V220H0Z" fill="#e8f1f5"/></svg>
 </div>
+<button type="button" class="lang" id="lang" aria-label="เปลี่ยนเป็นภาษาไทย">EN</button>
 <main>
   <header>
     <h1>Merry Christmas <span>and Happy New Year</span></h1>
@@ -153,6 +170,7 @@ dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:1
 </main>
 
 <dialog id="writeDlg" aria-labelledby="writeTitle">
+  <div class="x-row"><button type="button" class="x" aria-label="Close">✕</button></div>
   <form id="form">
     <h2 id="writeTitle">Write your letter</h2>
     <label for="from">From</label>
@@ -164,13 +182,20 @@ dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:1
       <label><input type="checkbox" name="to" id="to3" value="เพนกวิ้น"> Penguin</label>
     </fieldset>
     <label for="msg">Your card</label>
+    <div class="colors" id="colors" role="group" aria-label="Card color"></div>
     <div class="xcard" id="editCard">
       <textarea id="msg" maxlength="500" required placeholder="Merry Christmas! I wish you…"></textarea>
+    </div>
+    <div class="tools" id="tools" role="group" aria-label="Selected sticker" hidden>
+      <button type="button" id="smaller" aria-label="Make smaller">−</button>
+      <input type="range" id="size" min="0.4" max="2.4" step="0.1" value="1" aria-label="Sticker size">
+      <button type="button" id="bigger" aria-label="Make bigger">+</button>
+      <button type="button" class="del" id="remove">🗑 Delete</button>
     </div>
     <div class="palette" id="palette" role="group" aria-label="Emoji stickers"></div>
     <label class="upload" for="photo">📷 Add your own picture</label>
     <input class="sr" type="file" id="photo" accept="image/*">
-    <p class="hint">Tap an emoji or add a picture, then drag it anywhere. Drag it off the card to remove it.</p>
+    <p class="hint">Tap an emoji or add a picture, then drag it anywhere. Tap a sticker to resize or delete it.</p>
     <p class="error" id="error" role="alert"></p>
     <div class="actions">
       <button type="button" class="btn" id="cancel">Close</button>
@@ -180,6 +205,7 @@ dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:1
 </dialog>
 
 <dialog id="boxDlg" aria-labelledby="boxTitle">
+  <div class="x-row"><button type="button" class="x" aria-label="Close">✕</button></div>
   <h2 id="boxTitle">Letters in the box</h2>
   <input id="search" type="search" placeholder="Search by sender or recipient" aria-label="Search by sender or recipient">
   <div class="letters" id="letters"></div>
@@ -187,6 +213,7 @@ dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:1
 </dialog>
 
 <dialog id="readDlg" aria-labelledby="readFrom">
+  <div class="x-row"><button type="button" class="x" aria-label="Close">✕</button></div>
   <h2 id="readFrom"></h2>
   <p id="readTo"></p>
   <div class="xcard" id="readCard"><p id="readMsg"></p></div>
@@ -196,12 +223,75 @@ dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:1
 <script src="config.js"></script>
 <script type="module">
 const $ = id => document.getElementById(id);
+const TH = {
+  'Merry Christmas': 'สุขสันต์วันคริสต์มาส', 'and Happy New Year': 'และสวัสดีปีใหม่',
+  'Write something kind and drop it in our shared wish box. Everyone who visits can open and read.': 'เขียนคำอวยพรดี ๆ แล้วหย่อนลงกล่อง ทุกคนที่เข้ามาเปิดอ่านได้',
+  'Open the box and choose a letter to read': 'เปิดกล่องแล้วเลือกจดหมายอ่าน', 'Opening the box…': 'กำลังเปิดกล่อง…',
+  'Write a wish': 'เขียนคำอวยพร', 'Read letters': 'อ่านจดหมาย', 'Countdown to 2027': 'นับถอยหลังสู่ปี 2027',
+  'days': 'วัน', 'hours': 'ชั่วโมง', 'min': 'นาที', 'sec': 'วินาที',
+  'Close': 'ปิด', 'Write your letter': 'เขียนจดหมาย', 'From': 'จาก', 'Your name (optional)': 'ชื่อของคุณ (ไม่ใส่ก็ได้)',
+  'To (choose one or more)': 'ถึง (เลือกได้มากกว่า 1)', 'Billkin': 'บิวกิ้น', 'PP': 'พีพี', 'Penguin': 'เพนกวิ้น',
+  'Your card': 'การ์ดของคุณ', 'Card color': 'สีการ์ด', 'Merry Christmas! I wish you…': 'เมอร์รี่คริสต์มาส! ขอให้…',
+  'Selected sticker': 'สติกเกอร์ที่เลือก', 'Make smaller': 'ย่อ', 'Sticker size': 'ขนาดสติกเกอร์', 'Make bigger': 'ขยาย', '🗑 Delete': '🗑 ลบ',
+  'Emoji stickers': 'สติกเกอร์อีโมจิ', '📷 Add your own picture': '📷 เพิ่มรูปของคุณเอง',
+  'Tap an emoji or add a picture, then drag it anywhere. Tap a sticker to resize or delete it.': 'แตะอีโมจิหรือเพิ่มรูป แล้วลากไปวางตรงไหนก็ได้ แตะสติกเกอร์เพื่อปรับขนาดหรือลบ',
+  'Drop in the box': 'หย่อนลงกล่อง', 'Letters in the box': 'จดหมายในกล่อง', 'Search by sender or recipient': 'ค้นหาจากชื่อผู้ส่งหรือผู้รับ',
+  'Close the box': 'ปิดกล่อง', 'Put it back in the box': 'เก็บกลับเข้ากล่อง', 'A secret well-wisher': 'ผู้ไม่ประสงค์ออกนาม',
+  'No letters match that name.': 'ไม่พบจดหมายชื่อนี้', 'The box is empty. Write the first letter.': 'กล่องยังว่าง มาเขียนฉบับแรกกัน',
+  'That picture could not be used. Try a JPG or PNG.': 'ใช้รูปนี้ไม่ได้ ลองไฟล์ JPG หรือ PNG',
+  'Choose who it is for and write a message.': 'เลือกผู้รับและเขียนข้อความก่อน',
+  'Your letter was not sent. This account may be view-only, so ask the box owner for write access and try again.': 'ส่งจดหมายไม่สำเร็จ บัญชีนี้อาจดูได้อย่างเดียว ขอสิทธิ์เขียนจากเจ้าของกล่องแล้วลองใหม่',
+  'Your letter was not sent. Check your internet and try again.': 'ส่งจดหมายไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่',
+  'The box can’t be opened yet': 'ยังเปิดกล่องไม่ได้', 'This is taking too long. Try refreshing the page.': 'ใช้เวลานานเกินไป ลองรีเฟรชหน้า',
+  'Open this link on claude.ai and sign in first.': 'เปิดลิงก์นี้บน claude.ai แล้วเข้าสู่ระบบก่อน',
+  'The box is not connected yet. Add your Firebase settings to config.js.': 'กล่องยังไม่ได้เชื่อมต่อ ใส่ค่า Firebase ใน config.js',
+  'Could not connect. Check your internet and refresh the page.': 'เชื่อมต่อไม่ได้ เช็กอินเทอร์เน็ตแล้วรีเฟรชหน้า',
+  'Letters could not be loaded. Try refreshing the page.': 'โหลดจดหมายไม่ได้ ลองรีเฟรชหน้า',
+  '🎆 Happy New Year 2027! 🎆': '🎆 สวัสดีปีใหม่ 2027! 🎆',
+  'Cream': 'ครีม', 'Pink': 'ชมพู', 'Mint': 'มินต์', 'Sky': 'ฟ้า', 'Lavender': 'ลาเวนเดอร์', 'Picture': 'รูปภาพ'
+};
+let lang = 'en';
+try { if (localStorage.getItem('lang') === 'th') lang = 'th'; } catch {}
+const tr = s => lang === 'th' && TH[s] || s;
+// text that changes while the page runs, kept so it can be said again in the other language
+const live = new Map();
+const say = (id, text) => { live.set(id, text); $(id).textContent = text(); };
+// the page's own wording, collected before any letters are added
+const fixed = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+for (let node; (node = walker.nextNode());) {
+  const en = node.nodeValue.trim();
+  if (TH[en] && node.parentElement.id !== 'count') fixed.push([v => { node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), v); }, en]);
+}
+for (const attr of ['aria-label', 'placeholder']) {
+  document.querySelectorAll(`[${attr}]`).forEach(n => {
+    const en = n.getAttribute(attr);
+    if (TH[en]) fixed.push([v => n.setAttribute(attr, v), en]);
+  });
+}
 let wishes = [], col = null, loaded = false;
 
 const boxes = () => [...document.querySelectorAll('input[name=to]')];
 const picked = () => boxes().filter(b => b.checked).map(b => b.value);
 const EMOJI = ['🎄','🎅','⛄','🎁','❄️','⭐','🔔','🦌','❤️','🍪'];
-let stickers = [];
+let stickers = [], selected = null;
+// the card color travels as one extra entry in the stickers list, so saved letters keep the same fields
+const COLORS = [['Cream', '#fff7ea'], ['Pink', '#ffdfe4'], ['Mint', '#d9f2e3'], ['Sky', '#dcecfb'], ['Lavender', '#eadffa']];
+let color = 0;
+const colorOf = list => {
+  const c = Array.isArray(list) ? list.find(t => Number.isInteger(t?.c))?.c : 0;
+  return COLORS[c] ? c : 0;
+};
+// sample letters were saved without a color, so mix the five by their number
+const cardColor = w => /^mock-\d+$/.test(w.id) ? (Number(w.id.slice(5)) * 13 % 7) % 5 : colorOf(w.stickers);
+const paint = (card, c) => { card.style.background = COLORS[c][1]; };
+function setColor(c) {
+  color = c;
+  paint($('editCard'), c);
+  [...$('colors').children].forEach((b, i) => b.setAttribute('aria-pressed', i === c));
+}
+const saved = () => color ? [...stickers, { c: color }] : stickers;
+const scaleOf = v => Number.isFinite(v) ? Math.min(2.4, Math.max(0.4, v)) : 1;
 
 // saved cards may hold anything, so keep only known emoji at numeric positions
 function stickersOf(w) {
@@ -221,6 +311,7 @@ function stickerEl(t, tag) {
   }
   n.style.left = t.x + '%';
   n.style.top = t.y + '%';
+  n.style.setProperty('--s', scaleOf(t.s));
   return n;
 }
 
@@ -235,9 +326,10 @@ function drawEditor(focus) {
   stickers.forEach((t, i) => {
     const n = stickerEl(t, 'button');
     n.type = 'button';
-    n.setAttribute('aria-label', `${t.e || 'Picture'} sticker. Arrow keys move it, Delete removes it.`);
+    n.setAttribute('aria-label', lang === 'th' ? `สติกเกอร์ ${t.e || tr('Picture')} กดลูกศรเพื่อเลื่อน บวกลบเพื่อปรับขนาด Delete เพื่อลบ` : `${t.e || 'Picture'} sticker. Arrow keys move it, plus and minus resize it, Delete removes it.`);
+    n.onfocus = () => select(t);
     let at = null;
-    n.onpointerdown = e => { e.preventDefault(); n.setPointerCapture(e.pointerId); };
+    n.onpointerdown = e => { e.preventDefault(); n.setPointerCapture(e.pointerId); select(t); };
     n.onpointermove = e => {
       if (!n.hasPointerCapture(e.pointerId)) return;
       const r = card.getBoundingClientRect();
@@ -256,6 +348,7 @@ function drawEditor(focus) {
       const move = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];
       if (move) Object.assign(t, { x: clamp(t.x + move[0]), y: clamp(t.y + move[1]) });
       else if (e.key === 'Delete' || e.key === 'Backspace') stickers.splice(i, 1);
+      else if (['+', '=', '-'].includes(e.key)) t.s = scaleOf(scaleOf(t.s) + (e.key === '-' ? -0.2 : 0.2));
       else return;
       e.preventDefault();
       drawEditor(i);
@@ -263,15 +356,49 @@ function drawEditor(focus) {
     card.append(n);
     if (focus === i) n.focus();
   });
+  select(stickers.includes(selected) ? selected : null);
 }
+
+function select(t) {
+  selected = t;
+  $('editCard').querySelectorAll('.sticker').forEach((n, i) => n.classList.toggle('on', stickers[i] === t));
+  $('tools').hidden = !t;
+  if (t) $('size').value = scaleOf(t.s);
+}
+
+function resize(v) {
+  if (!selected) return;
+  selected.s = Math.round(scaleOf(v) * 10) / 10;
+  $('size').value = selected.s;
+  $('editCard').querySelectorAll('.sticker')[stickers.indexOf(selected)].style.setProperty('--s', selected.s);
+}
+$('size').oninput = () => resize(Number($('size').value));
+$('smaller').onclick = () => resize(scaleOf(selected?.s) - 0.2);
+$('bigger').onclick = () => resize(scaleOf(selected?.s) + 0.2);
+$('remove').onclick = () => {
+  stickers = stickers.filter(t => t !== selected);
+  drawEditor();
+};
+// tapping the empty card or writing hides the size controls
+$('msg').addEventListener('focus', () => select(null));
+
+$('colors').append(...COLORS.map(([name, hex], i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.style.background = hex;
+  b.setAttribute('aria-label', lang === 'th' ? 'การ์ดสี' + tr(name) : name + ' card');
+  b.onclick = () => setColor(i);
+  return b;
+}));
+setColor(0);
 
 $('palette').append(...EMOJI.map(e => {
   const b = el('button', e);
   b.type = 'button';
   b.setAttribute('aria-label', 'Add ' + e);
   b.onclick = () => {
-    if (stickers.length >= 30) return;
-    stickers.push({ e, x: 20 + Math.random() * 60, y: 62 + Math.random() * 28 });
+    if (stickers.length >= 29) return;
+    stickers.push(selected = { e, x: 20 + Math.random() * 60, y: 62 + Math.random() * 28 });
     drawEditor();
   };
   return b;
@@ -284,13 +411,18 @@ async function shrink(file) {
     const pic = new Image();
     pic.src = url;
     await pic.decode();
-    for (const size of [200, 160, 120, 96, 72]) {
+    for (const size of [360, 280, 200, 160, 120, 96, 72]) {
       const k = Math.min(1, size / Math.max(pic.naturalWidth, pic.naturalHeight));
       const c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(pic.naturalWidth * k));
       c.height = Math.max(1, Math.round(pic.naturalHeight * k));
       c.getContext('2d').drawImage(pic, 0, 0, c.width, c.height);
-      const data = c.toDataURL('image/webp', 0.8);
+      let data = c.toDataURL('image/webp', 0.8);
+      // without webp this is a png; photos with no see-through parts fit far better as jpeg
+      if (data.length > MAX_IMG && data.startsWith('data:image/png')
+        && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.every((v, i) => i % 4 !== 3 || v === 255)) {
+        data = c.toDataURL('image/jpeg', 0.8);
+      }
       if (data.length <= MAX_IMG) return data;
     }
     throw new Error('too big');
@@ -303,22 +435,24 @@ $('photo').onchange = async () => {
   const file = $('photo').files[0];
   $('photo').value = '';
   if (!file) return;
-  $('error').textContent = '';
-  if (stickers.filter(t => t.img).length >= MAX_PHOTOS || stickers.length >= 30) {
-    $('error').textContent = `You can add up to ${MAX_PHOTOS} pictures per card.`;
+  say('error', () => '');
+  if (stickers.filter(t => t.img).length >= MAX_PHOTOS || stickers.length >= 29) {
+    say('error', () => lang === 'th' ? `ใส่รูปได้สูงสุด ${MAX_PHOTOS} รูปต่อการ์ด` : `You can add up to ${MAX_PHOTOS} pictures per card.`);
     return;
   }
   try {
-    stickers.push({ img: await shrink(file), x: 50, y: 70 });
+    stickers.push(selected = { img: await shrink(file), x: 50, y: 70 });
     drawEditor();
   } catch (err) {
-    $('error').textContent = 'That picture could not be used. Try a JPG or PNG.';
+    say('error', () => tr('That picture could not be used. Try a JPG or PNG.'));
   }
 };
 
 const NAMES = { 'บิวกิ้น': 'Billkin', 'พีพี': 'PP', 'เพนกวิ้น': 'Penguin' };
-const toName = to => String(to || '').split(', ').map(n => NAMES[n] || n).join(', ');
-const fromName = w => w.from || 'A secret well-wisher';
+const toName = to => String(to || '').split(', ').map(n => lang === 'th' ? n : NAMES[n] || n).join(', ');
+const fromName = w => w.from || tr('A secret well-wisher');
+const fromLine = w => (lang === 'th' ? 'จาก ' : 'From ') + fromName(w);
+const toLine = w => w.to ? (lang === 'th' ? 'ถึง ' : 'To ') + toName(w.to) : '';
 
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -328,11 +462,13 @@ function el(tag, text, cls) {
 }
 
 function openCard(w) {
-  $('readTo').textContent = w.to ? 'To ' + toName(w.to) : '';
+  $('readTo').textContent = toLine(w);
   $('readCard').querySelectorAll('.sticker').forEach(n => n.remove());
   $('readCard').append(...stickersOf(w).map(t => stickerEl(t, 'span')));
-  $('readMsg').textContent = w.message;
-  $('readFrom').textContent = 'From ' + fromName(w);
+  paint($('readCard'), cardColor(w));
+  // saved sample letters cannot be edited from the web, so reword them when shown
+  $('readMsg').textContent = /^mock-\d+$/.test(w.id) ? String(w.message).replaceAll('ทั้งสามคน', 'ทุกคน') : w.message;
+  $('readFrom').textContent = fromLine(w);
   $('readDlg').showModal();
 }
 
@@ -347,16 +483,16 @@ const envelope = `<svg viewBox="0 0 120 80" aria-hidden="true">
 function render() {
   const q = $('search').value.trim().toLowerCase();
   const list = wishes.filter(w => (fromName(w) + ' ' + (w.to || '') + ' ' + toName(w.to)).toLowerCase().includes(q));
-  $('count').textContent = `${wishes.length} ${wishes.length === 1 ? 'letter' : 'letters'} in the box`;
+  say('count', () => lang === 'th' ? `มีจดหมาย ${wishes.length} ฉบับในกล่อง` : `${wishes.length} ${wishes.length === 1 ? 'letter' : 'letters'} in the box`);
   $('letters').replaceChildren(...list.map(w => {
     const c = el('button', '', 'letter');
     c.type = 'button';
     c.innerHTML = envelope;
-    c.append(el('b', 'From ' + fromName(w)), el('small', w.to ? 'To ' + toName(w.to) : ''), el('span', stickersOf(w).slice(0, 6).map(t => t.img ? '🖼️' : t.e).join(''), 'deco'));
+    c.append(el('b', fromLine(w)), el('small', toLine(w)), el('span', stickersOf(w).slice(0, 6).map(t => t.img ? '🖼️' : t.e).join(''), 'deco'));
     c.onclick = () => openCard(w);
     return c;
   }));
-  if (!list.length) $('letters').append(el('p', wishes.length ? 'No letters match that name.' : 'The box is empty. Write the first letter.'));
+  if (!list.length) $('letters').append(el('p', tr(wishes.length ? 'No letters match that name.' : 'The box is empty. Write the first letter.')));
 }
 
 const openBox = () => loaded && $('boxDlg').showModal();
@@ -366,28 +502,30 @@ $('closeBox').onclick = () => $('boxDlg').close();
 $('writeBtn').onclick = () => $('writeDlg').showModal();
 $('cancel').onclick = () => $('writeDlg').close();
 $('closeRead').onclick = () => $('readDlg').close();
+document.querySelectorAll('.x').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
 $('search').oninput = () => loaded && render();
 
 $('form').onsubmit = async e => {
   e.preventDefault();
   const to = picked().join(', '), from = $('from').value.trim(), message = $('msg').value.trim();
-  if (!to || !message) { $('error').textContent = 'Choose who it is for and write a message.'; return; }
+  if (!to || !message) { say('error', () => tr('Choose who it is for and write a message.')); return; }
   $('send').disabled = true;
-  $('error').textContent = '';
+  say('error', () => '');
   try {
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    await col.doc(id).set({ to, from, message, stickers, at: Date.now() });
+    await col.doc(id).set({ to, from, message, stickers: saved(), at: Date.now() });
     $('form').reset();
     stickers = [];
+    setColor(0);
     drawEditor();
     $('writeDlg').close();
     const f = el('div', '💌', 'fly');
     document.body.append(f);
     $('gift').classList.add('open');
     setTimeout(() => { f.remove(); $('gift').classList.remove('open'); }, 1100);
-    $('status').textContent = `Your letter to ${toName(to)} is in the box.`;
+    say('status', () => lang === 'th' ? `จดหมายถึง ${toName(to)} อยู่ในกล่องแล้ว` : `Your letter to ${toName(to)} is in the box.`);
   } catch (err) {
-    $('error').textContent = 'Your letter was not sent. Check your internet and try again.';
+    say('error', () => tr('Your letter was not sent. Check your internet and try again.'));
   }
   $('send').disabled = false;
 };
@@ -397,7 +535,7 @@ const newYear = new Date(2027, 0, 1).getTime();
 function tick() {
   const left = Math.floor((newYear - Date.now()) / 1000);
   if (left <= 0) {
-    $('nyTitle').textContent = '🎆 Happy New Year 2027! 🎆';
+    say('nyTitle', () => tr('🎆 Happy New Year 2027! 🎆'));
     $('clock').hidden = true;
     return;
   }
@@ -434,14 +572,29 @@ const hot = window.claude?.hot;
 const restore = d => {
   ['from', 'msg'].forEach(k => { if (d?.[k]) $(k).value = d[k]; });
   boxes().forEach(b => { b.checked = Array.isArray(d?.to) && d.to.includes(b.value); });
-  if (Array.isArray(d?.stickers)) { stickers = stickersOf(d); drawEditor(); }
+  if (Array.isArray(d?.stickers)) { stickers = stickersOf(d); setColor(colorOf(d.stickers)); drawEditor(); }
 };
-hot?.snapshot?.(() => ({ to: picked(), stickers, msg: $('msg').value, from: $('from').value }));
+hot?.snapshot?.(() => ({ to: picked(), stickers: saved(), msg: $('msg').value, from: $('from').value }));
 hot?.ready ? hot.ready(restore) : restore(hot?.data);
 
+function setLang(next) {
+  lang = next;
+  try { localStorage.setItem('lang', lang); } catch {}
+  document.documentElement.lang = lang;
+  fixed.forEach(([put, en]) => put(tr(en)));
+  [...$('colors').children].forEach((b, i) => b.setAttribute('aria-label', lang === 'th' ? 'การ์ดสี' + tr(COLORS[i][0]) : COLORS[i][0] + ' card'));
+  live.forEach((text, id) => { $(id).textContent = text(); });
+  $('lang').textContent = lang.toUpperCase();
+  $('lang').setAttribute('aria-label', lang === 'en' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English');
+  drawEditor();
+  if (loaded) render();
+}
+$('lang').onclick = () => setLang(lang === 'en' ? 'th' : 'en');
+setLang(lang);
+
 function unavailable(text) {
-  $('count').textContent = 'The box can’t be opened yet';
-  $('status').textContent = text;
+  say('count', () => tr('The box can’t be opened yet'));
+  say('status', () => tr(text));
 }
 const timer = setTimeout(() => unavailable('This is taking too long. Try refreshing the page.'), 10000);
 
@@ -469,7 +622,7 @@ if (col) {
   col.onSnapshot(snap => {
     clearTimeout(timer);
     loaded = true;
-    wishes = snap.docs.map(d => d.data())
+    wishes = snap.docs.map(d => ({ ...d.data(), id: d.id }))
       .filter(w => typeof w.message === 'string')
       .map(w => ({ ...w, from: String(w.from || '') }))
       .sort((a, b) => b.at - a.at);
