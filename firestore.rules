@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anyone can read and add a letter. Nobody can change or delete one from the web.
+    match /wishes/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['to', 'from', 'message', 'stickers', 'at'])
+        && request.resource.data.to is string && request.resource.data.to.size() <= 60
+        && request.resource.data.from is string && request.resource.data.from.size() <= 40
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 500
+        && request.resource.data.stickers is list && request.resource.data.stickers.size() <= 30
+        && request.resource.data.at is number;
+    }
+  }
+}
