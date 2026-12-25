@@ -213,6 +213,7 @@ dialog label.upload{display:block;width:fit-content;margin:12px auto 0;padding:1
   <h2 id="boxTitle">Letters in the box</h2>
   <input id="search" type="search" placeholder="Search by sender or recipient" aria-label="Search by sender or recipient">
   <div class="letters" id="letters"></div>
+  <div class="actions"><button type="button" class="btn" id="more" hidden></button></div>
   <div class="actions"><button class="btn" id="closeBox">Close the box</button></div>
 </dialog>
 
@@ -240,7 +241,7 @@ const TH = {
   'Emoji stickers': 'สติกเกอร์อีโมจิ', '📷 Add your own picture': '📷 เพิ่มรูปของคุณเอง',
   'Tap an emoji or add a picture, then drag it anywhere. Tap a sticker to resize or delete it.': 'แตะอีโมจิหรือเพิ่มรูป แล้วลากไปวางตรงไหนก็ได้ แตะสติกเกอร์เพื่อปรับขนาดหรือลบ',
   'Drop in the box': 'หย่อนลงกล่อง', 'Letters in the box': 'จดหมายในกล่อง', 'Search by sender or recipient': 'ค้นหาจากชื่อผู้ส่งหรือผู้รับ',
-  'Close the box': 'ปิดกล่อง', 'Put it back in the box': 'เก็บกลับเข้ากล่อง', 'A secret well-wisher': 'ผู้ไม่ประสงค์ออกนาม',
+  'Close the box': 'ปิดกล่อง', 'Could not load more. Tap to try again.': 'โหลดเพิ่มไม่ได้ แตะเพื่อลองใหม่', 'Put it back in the box': 'เก็บกลับเข้ากล่อง', 'A secret well-wisher': 'ผู้ไม่ประสงค์ออกนาม',
   'No letters match that name.': 'ไม่พบจดหมายชื่อนี้', 'The box is empty. Write the first letter.': 'กล่องยังว่าง มาเขียนฉบับแรกกัน',
   'That picture could not be used. Try a JPG or PNG.': 'ใช้รูปนี้ไม่ได้ ลองไฟล์ JPG หรือ PNG',
   'Choose who it is for and write a message.': 'เลือกผู้รับและเขียนข้อความก่อน',
@@ -487,7 +488,11 @@ const envelope = `<svg viewBox="0 0 120 80" aria-hidden="true">
 function render() {
   const q = $('search').value.trim().toLowerCase();
   const list = wishes.filter(w => (fromName(w) + ' ' + (w.to || '') + ' ' + toName(w.to)).toLowerCase().includes(q));
-  say('count', () => lang === 'th' ? `มีจดหมาย ${wishes.length} ฉบับในกล่อง` : `${wishes.length} ${wishes.length === 1 ? 'letter' : 'letters'} in the box`);
+  // only some letters are loaded, so the total comes from the database's own count
+  const total = Math.max(wishes.length, col.total());
+  say('count', () => lang === 'th' ? `มีจดหมาย ${total} ฉบับในกล่อง` : `${total} ${total === 1 ? 'letter' : 'letters'} in the box`);
+  $('more').hidden = !col.hasMore();
+  say('more', () => lang === 'th' ? `ดูเพิ่ม (${wishes.length} จาก ${total})` : `Show more (${wishes.length} of ${total})`);
   $('letters').replaceChildren(...list.map(w => {
     const c = el('button', '', 'letter');
     c.type = 'button';
@@ -508,6 +513,15 @@ $('cancel').onclick = () => $('writeDlg').close();
 $('closeRead').onclick = () => $('readDlg').close();
 document.querySelectorAll('.x').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
 $('search').oninput = () => loaded && render();
+$('more').onclick = async () => {
+  $('more').disabled = true;
+  try {
+    await col.older();
+  } catch (err) {
+    say('more', () => tr('Could not load more. Tap to try again.'));
+  }
+  $('more').disabled = false;
+};
 
 $('form').onsubmit = async e => {
   e.preventDefault();
@@ -613,9 +627,37 @@ if (!config?.projectId) {
     const fs = await import(base + 'firebase-firestore.js');
     const db = fs.getFirestore(initializeApp(config));
     const wishesRef = fs.collection(db, 'wishes');
+    // the free plan allows 50,000 letter reads a day, so load the newest few and older ones on request
+    const PAGE = 30;
+    const page = (...from) => fs.query(wishesRef, fs.orderBy('at', 'desc'), ...from, fs.limit(PAGE));
+    const seen = new Map();
+    let oldest, total = 0, finished = false, show;
+    const keep = docs => docs.forEach(d => seen.set(d.id, d));
+    const emit = () => show({ docs: [...seen.values()] });
     col = {
       doc: id => ({ set: data => fs.setDoc(fs.doc(wishesRef, id), data) }),
-      onSnapshot: (next, error) => fs.onSnapshot(wishesRef, next, error)
+      onSnapshot: (next, error) => {
+        show = next;
+        return fs.onSnapshot(page(), async snap => {
+          const fresh = snap.docs.some(d => !seen.has(d.id));
+          keep(snap.docs);
+          oldest ||= snap.docs[snap.docs.length - 1];
+          if (snap.docs.length < PAGE && seen.size < PAGE) finished = true;
+          if (fresh) {
+            try { total = (await fs.getCountFromServer(wishesRef)).data().count; } catch {}
+          }
+          emit();
+        }, error);
+      },
+      older: async () => {
+        const snap = await fs.getDocs(page(fs.startAfter(oldest)));
+        keep(snap.docs);
+        oldest = snap.docs[snap.docs.length - 1] || oldest;
+        if (snap.docs.length < PAGE) finished = true;
+        emit();
+      },
+      total: () => total,
+      hasMore: () => !finished && (!total || seen.size < total)
     };
   } catch (err) {
     clearTimeout(timer);
